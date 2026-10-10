@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "97A2XFB8NV.com.naname0109.picodash",
+        "paths": ["/picodash/c", "/picodash/c/*", "/picodash/c?*"],
+        "components": [
+          {"/": "/picodash/c", "comment": "PicoDash challenge link"},
+          {"/": "/picodash/c/", "comment": "PicoDash challenge link (trailing slash)"}
+        ]
+      }
+    ]
+  }
+}

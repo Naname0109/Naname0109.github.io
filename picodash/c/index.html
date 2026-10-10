@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ピコダッシュの挑戦状</title>
+  <meta name="description" content="友だちからピコダッシュの挑戦状が届きました。今日のデイリーで同じコースを走って、スコアを超えよう！">
+  <meta property="og:title" content="ピコダッシュの挑戦状">
+  <meta property="og:description" content="今日のデイリーは全員同じコース。キミはこのスコアを超えられる？">
+  <meta property="og:image" content="https://naname0109.github.io/images/icons/picodash.png">
+  <meta name="apple-itunes-app" content="app-id=6779938168">
+  <link rel="icon" href="/images/icons/picodash.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(120% 80% at 50% 0%, #2a1550 0%, #0b0e20 60%);
+      color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%; max-width: 420px; text-align: center; padding: 28px 22px 26px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(255,46,151,0.35); }
+    .tag { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      letter-spacing: .08em; color: #FFD24D; background: rgba(255,210,77,0.14); border: 1px solid rgba(255,210,77,0.5); }
+    h1 { font-size: 22px; margin: 14px 0 6px; line-height: 1.35; }
+    .from { font-size: 15px; color: rgba(255,255,255,0.85); margin: 0; }
+    .score { font-size: 44px; font-weight: 900; margin: 10px 0 2px; color: #2BD0B6; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .score small { font-size: 16px; color: rgba(255,255,255,0.7); margin-left: 4px; font-weight: 700; }
+    .lead { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.7; margin: 10px 0 18px; }
+    .btn { display: block; width: 100%; padding: 15px 16px; border-radius: 16px; font-size: 16px; font-weight: 800;
+      text-decoration: none; margin-top: 10px; }
+    .btn-open { background: #FF2E97; color: #fff; box-shadow: 0 8px 24px rgba(255,46,151,0.4); }
+    .btn-store { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .note { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 16px; line-height: 1.6; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/images/icons/picodash.png" alt="ピコダッシュ">
+    <div class="tag">CHALLENGE</div>
+    <h1>ピコダッシュの挑戦状</h1>
+    <p class="from" id="from">友だちから挑戦状が届きました</p>
+    <div class="score" id="score"></div>
+    <p class="lead">今日のデイリーは全員同じコース。<br>相手のゴーストと並んで走って、スコアを超えよう！</p>
+    <a class="btn btn-open" id="open" href="#">アプリで受けて立つ</a>
+    <a class="btn btn-store" href="https://apps.apple.com/jp/app/id6779938168">App Store でインストール</a>
+    <p class="note" id="note">インストール済みならリンクを開くだけでアプリが起動します。<br>挑戦状はその日のデイリーだけ有効です。</p>
+  </main>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var n = (q.get('n') || '').trim().slice(0, 16);
+      var s = parseInt(q.get('s') || '', 10);
+      var d = (q.get('d') || '').trim();
+      var from = document.getElementById('from');
+      var score = document.getElementById('score');
+      if (n) from.textContent = n + ' からの挑戦状';
+      if (s > 0) {
+        score.textContent = s.toLocaleString('ja-JP');
+        var small = document.createElement('small'); small.textContent = '点を超えろ'; score.appendChild(small);
+      } else { score.classList.add('hidden'); }
+      if (/^\d{8}$/.test(d)) {
+        var note = document.getElementById('note');
+        note.textContent = '対象: ' + d.slice(0, 4) + '/' + d.slice(4, 6) + '/' + d.slice(6, 8) + ' のデイリー（その日だけ有効）。インストール済みならリンクを開くだけでアプリが起動します。';
+      }
+      // 同じ URL を再度開く＝インストール済みなら Universal Link でアプリへ
+      document.getElementById('open').setAttribute('href', location.href);
+    })();
+  </script>
+</body>
+</html>
